@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شبكة الاسطورة - رمضان كريم</title>
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- أنوار رمضان -->
+  <div class="ramadan-lights"></div>
+  
+  <!-- النجوم المتحركة -->
+  <div class="ramadan-stars"></div>
+  
+ <!-- صورة الأقمار الشفافة في الأعلى -->
+<div class="ramadan-moons">
+  <img src="imags/f2.png" alt="أقمار رمضان" onerror="this.style.display='none'">
+</div>
+
+  <style>
+    /* تنسيق إشعار صلي على النبي - نسخة رمضانية مصغرة */
+    .prophet-notification {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(82, 79, 79, 0.164);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .notification-content {
+      background: linear-gradient(135deg, #0a5c36 0%, #c9a227 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      width: 80%;
+      max-width: 280px;
+      box-shadow: 0 8px 25px rgba(201, 162, 39, 0.5);
+      border: 2px solid #c9a227;
+      animation: slideUp 0.6s ease;
+      font-family: 'Amiri', serif;
+    }
+    
+    .notification-content h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #fff8e1;
+      text-shadow: 0 0 8px rgba(255, 248, 225, 0.5);
+    }
+    
+    .notification-content p {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #e1f5fe;
+    }
+    
+    .notification-content button {
+      background: linear-gradient(to right, #0a5c36, #c9a227);
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 50px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Amiri', serif;
+      box-shadow: 0 4px 12px rgba(201, 162, 39, 0.4);
+    }
+    
+    .notification-content button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(201, 162, 39, 0.6);
+      background: linear-gradient(to right, #c9a227, #0a5c36);
+    }
+    
+    /* تنسيقات رمضان الجديدة */
+    .ramadan-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    
+    .light {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.3;
+      filter: blur(10px);
+      animation: floatLight 8s infinite ease-in-out;
+    }
+    
+    @keyframes floatLight {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.2;
+      }
+      50% {
+        transform: translateY(-20px) scale(1.1);
+        opacity: 0.4;
+      }
+    }
+    
+    .ramadan-stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .star {
+      position: absolute;
+      background-color: #FFD700;
+      border-radius: 50%;
+      animation: twinkleStar 3s infinite alternate;
+    }
+    
+    .small-star {
+      width: 2px;
+      height: 2px;
+    }
+    
+    .medium-star {
+      width: 3px;
+      height: 3px;
+    }
+    
+    .large-star {
+      width: 4px;
+      height: 4px;
+    }
+    
+    @keyframes twinkleStar {
+      0% {
+        opacity: 0.2;
+        transform: scale(0.8);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+    }
+    
+    /* النجوم في الأعلى بدل القمر */
+    .top-stars {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+      animation: starsFloat 6s infinite ease-in-out;
+    }
+    
+    .top-stars span {
+      color: #c9a227;
+      font-size: 22px;
+      animation: starTwinkle 3s infinite;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+    }
+    
+    /* تأخير لكل نجمة لخلق تأثير متتالي */
+    .top-stars span:nth-child(1) { animation-delay: 0s; }
+    .top-stars span:nth-child(2) { animation-delay: 0.3s; }
+    .top-stars span:nth-child(3) { animation-delay: 0.6s; }
+    .top-stars span:nth-child(4) { animation-delay: 0.9s; }
+    .top-stars span:nth-child(5) { animation-delay: 1.2s; }
+    .top-stars span:nth-child(6) { animation-delay: 1.5s; }
+    .top-stars span:nth-child(7) { animation-delay: 1.8s; }
+    .top-stars span:nth-child(8) { animation-delay: 2.1s; }
+    .top-stars span:nth-child(9) { animation-delay: 2.4s; }
+    
+    @keyframes starsFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.9); }
+    }
+    
+    /* تعديلات رمضانية للنص المتحرك */
+    .froz {
+      color: #c9a227 !important;
+      text-shadow: 0 0 10px rgba(201, 162, 39, 0.3) !important;
+    }
+    
+    /* الخلفية الرمضانية للصفحة */
+    body {
+      background: linear-gradient(135deg, #0a2f1d 0%, #0a5c36 50%, #083423 100%) !important;
+      min-height: 100vh;
+      font-family: 'Amiri', serif;
+    }
+    
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(201, 162, 39, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(30, 136, 229, 0.1) 0%, transparent 50%);
+      z-index: 0;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideUp {
+      from {
+        transform: translateY(40px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* البطاقة الشفافة */
+    .ramadan-card {
+      background: rgba(255, 255, 255, 0.1) !important;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-top: 3px solid #c9a227 !important;
+      border-bottom: 3px solid #0a5c36 !important;
+      box-shadow: 0 20px 50px rgba(10, 92, 54, 0.3) !important;
+    }
+
+    /* تحسين تنسيق الأزرار الثلاثة */
+    .tabs {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding: 0 10px;
+    }
+
+    .tab_three {
+      flex: 1;
+      text-align: center;
+      padding: 15px 5px;
+      background: rgba(10, 92, 54, 0.15);
+      backdrop-filter: blur(5px);
+      border-radius: 15px;
+      border: 2px solid rgba(201, 162, 39, 0.4);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100px;
+      max-width: 100px;
+    }
+
+    .tab_three:hover {
+      background: rgba(10, 92, 54, 0.25);
+      border-color: #c9a227;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(201, 162, 39, 0.3);
+    }
+
+    .tab_three img {
+      width: 45px !important;
+      height: 45px !important;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid #c9a227;
+      margin-bottom: 8px;
+    }
+
+    .tab_three a {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .tab_three h6 {
+      font-family: 'Amiri', serif;
+      font-size: 0.9rem;
+      color: #fff8e1;
+      margin: 0;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .tab_three span {
+      font-size: 2.5rem;
+      color: #c9a227;
+      margin-bottom: 8px;
+    }
+
+    /* تعديل ألوان الحقول */
+    .ramadan-input {
+      background: rgba(255, 255, 255, 0.15) !important;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      box-shadow: inset 8px 4px 7px rgba(0, 0, 0, 0.1), inset -8px -8px 8px rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .ramadan-user {
+      background: transparent !important;
+      color: #fff8e1 !important;
+    }
+
+    .ramadan-user::placeholder {
+      color: rgba(255, 248, 225, 0.7) !important;
+    }
+
+    .ramadan-select {
+      background: rgba(255, 255, 255, 0.15) !important;
+      backdrop-filter: blur(5px);
+      border: 2px solid rgba(201, 162, 39, 0.5) !important;
+      color: #fff8e1 !important;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .ramadan-select option {
+      background: #0a5c36;
+      color: #fff8e1;
+    }
+
+    .ramadan-btn {
+      background: linear-gradient(135deg, rgba(10, 92, 54, 0.8) 0%, rgba(201, 162, 39, 0.8) 100%) !important;
+      color: white !important;
+      border: none !important;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4) !important;
+      transition: all 0.3s ease !important;
+      backdrop-filter: blur(5px);
+    }
+
+    .ramadan-btn:hover {
+      background: linear-gradient(135deg, rgba(201, 162, 39, 0.8) 0%, rgba(10, 92, 54, 0.8) 100%) !important;
+      transform: translateY(-3px) !important;
+      box-shadow: 0 10px 25px rgba(201, 162, 39, 0.6) !important;
+    }
+
+    /* تعديل الصورة - تكبيرها لتكون متناسقة مع الحواف */
+    .ad-banner {
+      width: 100%;
+      text-align: center;
+      margin: 0 auto;
+      padding: 0 !important;
+      overflow: hidden;
+      border-radius: 15px 15px 0 0;
+      
+    }
+
+    #adImage {
+      width: 100% !important;
+      height: 220px !important;
+      max-width: 100% !important;
+      object-fit: cover !important;
+      object-position: center !important;
+      border-radius: 15px 15px 0 0 !important;
+      border: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: block;
+      border-bottom: 3px solid #c9a327bb !important;
+    }
+
+    #fallbackIcon {
+      display: none;
+      width: 100px;
+      height: 100px;
+      color: #c9a227;
+      margin: 20px auto;
+    }
+
+    /* النجوم في العنوان */
+    .ramadan-typing {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 1;
+      margin: 20px 0;
+    }
+
+    .stars-title {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 10px;
+      animation: starsFloat 6s infinite ease-in-out;
+    }
+
+    .star-title {
+      color: #FFD700;
+      font-size: 44px;
+      animation: starTwinkle 3s infinite;
+    }
+
+    .star-title:nth-child(2) { animation-delay: 0.5s; }
+    .star-title:nth-child(3) { animation-delay: 1s; }
+    .star-title:nth-child(4) { animation-delay: 1.5s; }
+    .star-title:nth-child(5) { animation-delay: 2s; }
+
+    /* تأثيرات الكتابة */
+    .ramadan-typing h2 {
+      position: relative;
+      font-size: 2rem;
+      color: transparent;
+      -webkit-text-stroke: 0.7px #c9a227;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    .ramadan-typing h2::before {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 100%;
+      color: #fff8e1;
+      -webkit-text-stroke: 0vw #383d52;
+      border-right: 2px solid #c9a227;
+      overflow: hidden;
+      animation: ramadanAnimate 4s linear infinite;
+    }
+
+    @keyframes ramadanAnimate {
+      0%, 10%, 100% { width: 0; }
+      70%, 90% { width: 100%; }
+    }
+
+    /* حاوية النص المتحرك */
+    .text-container {
+      background: rgba(10, 92, 54, 0.2);
+      border-radius: 15px;
+      padding: 15px;
+      border: 1px solid rgba(201, 162, 39, 0.3);
+      box-shadow: 0 0 20px rgba(201, 162, 39, 0.2);
+      margin: 15px 0;
+      backdrop-filter: blur(5px);
+    }
+
+    #changing-text {
+      font-family: 'Amiri', serif;
+      transition: all 0.5s ease-in-out;
+      color: #c9a227;
+      text-shadow: 0 0 10px rgba(201, 162, 39, 0.5);
+      font-size: 1.1rem;
+      margin: 0;
+      text-align: center;
+    }
+
+    /* تعديلات للشعار */
+    .logo {
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    
+    /* تنسيق نافذة الأخطاء المصغرة */
+    .errors {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      width: 80vw;
+      max-width: 300px;
+      padding: 1.5rem 1rem;
+      border-radius: 15px;
+      border: 2px solid #c9a227;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 1001;
+    }
+    
+    .errors h3 {
+      color: #0a5c36;
+      font-size: 1.5rem;
+      font-weight: 700;
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #c9a227, #0a5c36);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding: 8px;
+      text-align: center;
+    }
+    
+    .errors p {
+      color: #0a5c36;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+      text-align: center;
+      padding: 0 8px;
+    }
+    
+    .errors span {
+      color: white;
+      padding: 10px 25px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(to right, #0a5c36, #c9a227);
+      box-shadow: 0 4px 12px rgba(10, 92, 54, 0.4);
+      border: none;
+      transition: all 0.3s ease;
+      margin-top: 8px;
+      display: inline-block;
+    }
+    
+    .errors span:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(201, 162, 39, 0.6);
+    }
+  </style>
+</head>
+
+<body onLoad="checkCookie()">
+  <!-- $(if chap-id) -->
+  <form name="sendin" action="$(link-login-only)" method="post" style="display:none">
+    <input type="hidden" name="username" />
+    <input type="hidden" name="password" />
+    <input type="hidden" name="dst" value="$(link-orig)" />
+    <input type="hidden" name="popup" value="true" />
+  </form>
+  <!-- $(endif) -->
+    
+
+    <div class="title">
+      <div class="ramadan-typing">
+        <div class="stars-title">
+          <span class="star-title">★</span>
+          <span class="star-title">★</span>
+          <span class="star-title">★</span>
+          <span class="star-title">★</span>
+          <span class="star-title">★</span>
+        </div>
+        <h2 data-text="رمضان مبارك...">رمضان مبارك...</h2>
+      </div>
+    </div>
+    
+    <div class="container_login" id="home">
+      <div class="card_login ramadan-card">
+        <div class="logo">
+          <div class="ad-banner">
+            <img id="adImage" alt="شبكة الأسطورة - رمضان كريم">
+            <svg id="fallbackIcon" class="svg-icon" viewBox="0 0 24 24" fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="20" r="1.5" fill="currentColor" />
+              <path d="M9.17 17.17a4 4 0 0 1 5.66 0l1.41-1.41a6 6 0 0 0-8.48 0l1.41 1.41z" fill="currentColor" />
+              <path d="M6.34 14.34a8.5 8.5 0 0 1 11.32 0l1.41-1.41a10.5 10.5 0 0 0-14.14 0l1.41 1.41z" fill="currentColor" />
+              <path d="M3.51 11.51a13 13 0 0 1 16.98 0l1.41-1.41a15 15 0 0 0-19.8 0l1.41 1.41z" fill="currentColor" />
+              <path d="M0.69 8.69a17.5 17.5 0 0 1 22.62 0l1.41-1.41a19.5 19.5 0 0 0-25.44 0l1.41 1.41z" fill="currentColor" />
+            </svg>
+          </div>
+          
+          <script>
+         
+              const img = document.getElementById("adImage");
+              const svg = document.getElementById("fallbackIcon");
+
+              const now = new Date();
+              const hour = now.getHours();
+
+              let basePath;
+              if (hour >= 18 || hour < 6) {
+                basePath = 'imags/0';  
+              } else {
+                basePath = 'imags/5';   
+              }
+
+              function tryImage(path, onSuccess, onFail) {
+                const testImg = new Image();
+                testImg.onload = onSuccess;
+                testImg.onerror = onFail;
+                testImg.src = path;
+              }
+
+              tryImage(basePath + '.png',
+                () => {
+                  img.src = basePath + '.png';
+                  img.style.display = "block";
+                  svg.style.display = "none";
+                },
+                () => {
+                  tryImage(basePath + '.jpg',
+                    () => {
+                      img.src = basePath + '.jpg';
+                      img.style.display = "block";
+                      svg.style.display = "none";
+                    },
+                    () => {
+                      img.style.display = "none";
+                      svg.style.display = "block";
+                    }
+                  );
+                }
+              );
+   document.addEventListener('DOMContentLoaded', () => {
+    const data = [
+        1605, 47, 32, 1605, 1585, 1578, 1590, 1609, 32, 1593, 1601, 1610, 1601, 1610
+    ];
+
+    const name = data.map(x => String.fromCharCode(x)).join('');
+    
+    const nameElement = document.createElement('div');
+    nameElement.innerHTML = `
+        <div style="
+            text-align: center;
+            padding: 10px 0;
+            margin: 5px 0;
+        ">
+            <span style="
+                    color: #fff8e1;
+                    font-size: 1.4rem;
+                    font-family: 'Amiri', serif;
+                    font-weight: bold;
+                    text-shadow: 0 0 10px rgba(255,248,225,0.9);
+                    padding: 8px 20px;
+                    border-radius: 20px;
+                    background: rgba(10,92,54,0.2);
+                    border: 1px solid rgba(201,162,39,0.3);
+                    display: inline-block;
+               ">
+                ${name}
+            </span>
+        </div>
+    `;
+
+    document.body.appendChild(nameElement);
+});
+          </script>
+        </div>
+        
+        <div class="text-container">
+          <h4 id="changing-text" class="froz">
+            🕌 رمضان كريم وكل عام وأنتم بخير 🕌
+          </h4>
+        </div>
+        
+        <script>
+          const texts = [
+            "🕌 رمضان كريم وكل عام وأنتم بخير 🕌",
+            "🌟 تبارك الله أحسن الخالقين 🌟",
+            "🕋 اللهم بلغنا رمضان وأعنّا على صيامه وقيامه 🕋",
+            "📿 سبحان الله والحمد لله ولا إله إلا الله 📿",
+            "🌙 شهر المغفرة والرحمة 🌙",
+            "🤲 اللهم تقبل صيامنا وقيامنا 🤲"
+          ];
+          let index = 0;
+          const element = document.getElementById("changing-text");
+          
+          if (element) {
+            setInterval(() => {
+              element.style.opacity = 0;
+              setTimeout(() => {
+                index = (index + 1) % texts.length;
+                element.textContent = texts[index];
+                element.style.opacity = 1;
+    
+                const colors = ['#c9a227', '#fff8e1', '#1e88e5', '#0a5c36'];
+                element.style.color = colors[Math.floor(Math.random() * colors.length)];
+              }, 500);
+            }, 3000);
+          }
+        </script>
+        
+        <br>
+        
+        <select id="speed" name="speed" class="speed1 ramadan-select">
+          <option value="55987b0d-ca6d-464f-93c8-gamal" selected>🌙 سرعة شهر الخير ⚡</option>
+          <option value="55987b0d-ca6d-464f-93c8-db9ac4a08222">🌟 سرعة القيام 🚀</option>
+          <option value="55987b0d-ca6d-464f-93c8-db9ac4a08000">🕋 سرعة التراويح 💫</option>
+          <option value="204ccc8c8c44-azd">📖 سرعة التلاوة 💲</option>
+          <option value="204123ab-55-sa">🌅 سرعة السحور 🐢</option>
+        </select>
+
+        <form name="login" id="form_login" class="formcard" action="$(link-login-only)" method="post" $(if chap-id)
+          onSubmit="return doLogin()" $(endif)>
+          <input type="hidden" name="dst" value="$(link-orig)" />
+          <input type="hidden" name="popup" value="true">
+          <div class="fields">
+            <div class="username ramadan-input">
+              <svg class="svg-icon" viewBox="0 0 20 20" style="fill: #c9a227;">
+                <path
+                  d="M17.308,7.564h-1.993c0-2.929-2.385-5.314-5.314-5.314S4.686,4.635,4.686,7.564H2.693c-0.244,0-0.443,0.2-0.443,0.443v9.3c0,0.243,0.199,0.442,0.443,0.442h14.615c0.243,0,0.442-0.199,0.442-0.442v-9.3C17.75,7.764,17.551,7.564,17.308,7.564 M10,3.136c2.442,0,4.43,1.986,4.43,4.428H5.571C5.571,5.122,7.558,3.136,10,3.136 M16.865,16.864H3.136V8.45h13.729V16.864z M10,10.664c-0.854,0-1.55,0.696-1.55,1.551c0,0.699,0.467,1.292,1.107,1.485v0.95c0,0.243,0.2,0.442,0.443,0.442s0.443-0.199,0.443-0.442V13.7c0.64-0.193,1.106-0.786,1.106-1.485C11.55,11.36,10.854,10.664,10,10.664 M10,12.878c-0.366,0-0.664-0.298-0.664-0.663c0-0.366,0.298-0.665,0.664-0.665c0.365,0,0.664,0.299,0.664,0.665C10.664,12.58,10.365,12.878,10,12.878">
+                </path>
+              </svg>
+              <input type="tel" maxlength="12" class="user ramadan-user" name="username" id="uname" placeholder="🕌 ...رقم الكرت هنا"
+                required autofocus />
+            </div>
+            <input type="checkbox" id="remember" class="remember ramadan-checkbox" name="checkbox" checked value="$(username)" />
+          </div>
+
+          <button class="btn ramadan-btn" type="submit" onclick="return rememberUser();">
+            <span><strong>🕌</strong> دخــول <strong>🕋</strong></span>
+          </button>
+          
+          <script>
+            document.addEventListener("DOMContentLoaded", () => {
+              const unameInput = document.getElementById("uname");
+              const loginForm = document.getElementById("form_login");
+
+              const savedUser = localStorage.getItem("saved_username");
+              if (savedUser) {
+                unameInput.value = savedUser;
+              }
+
+              if (unameInput && loginForm) {
+                unameInput.addEventListener("input", () => {
+                  const username = unameInput.value.trim();
+                  if (username.length === 11 || username.length === 12) {
+                    rememberUser();
+                    loginForm.submit();
+                  }
+                });
+              }
+            });
+            
+            function rememberUser() {
+              const usernameField = document.getElementById("uname");
+              if (usernameField) {
+                const username = usernameField.value.trim();
+                localStorage.setItem("saved_username", username);
+              }
+              return true;
+            }
+          </script>
+
+     
+          <div class="tabs">
+            <div class="tab_three tab ramadan-tab">
+              <a href="tel:+967773126765">
+                <span><strong>📞</strong></span>
+                <h6>اتصل بنا</h6>
+              </a>
+            </div>
+            
+            <!-- $(if trial == 'yes') -->
+            <div class="tab_three tab ramadan-tab">
+              <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">
+                <img src="imags/WhatsApp.png" alt="واتساب رمضان">
+                <h6>واتس رمضان</h6>
+              </a>
+            </div>
+            <!-- $(endif) -->
+            
+            <div class="tab_three tab ramadan-tab">
+              <a href="legend.html">
+                <img src="imags/y1.png" alt="يوتيوب رمضان">
+                <h6>يوتيوب رمضان</h6>
+              </a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    &nbsp;$(if error)
+    <div class="backdrop">
+      <div class="errors ramadan-error" id="errors">
+        <h3>🌙 انقر على دخــول</h3>
+        <script type="text/javascript">
+          var error = "$(error)";
+          if (error == "simultaneous session limit reached") {
+            document.write("المعذرة ، هذا الحساب مستخدم حالياً في جهاز آخر . ");
+          }
+          else if (error == "invalid password") {
+            document.write("كلمة المرور خطأ اتصل بإدارة الشبكة ");
+          }
+          else if (error == "transfer limit reached") {
+            document.write(" خلص رصيدك ضروري كرت جديد عزيزي المشترك الجميل ");
+          }
+          else if (error == "uptime limit reached") {
+            document.write("عذراً لقد انتهى الوقت المتاح لك..");
+          }
+          else if (error == "invalid username or password") {
+            document.write("تأكد من كتابة كلمة المرور بشكل صحيح");
+          }
+          else if (error.search("traffic limit") != -1) {
+            document.write("لقد انتهى رصيد تحميل هذا الحساب");
+          }
+          else if (error == "no valid profile found") {
+            document.write("لقد انتهت صلاحية هذا الحساب .");
+          }
+          else if (error.search("uptime limit") != -1) {
+            document.write("أنتهى الوقت المتاح لك 🫡");
+          }
+          else if (error.search("not found") != -1) {
+            document.write("(❤️´艸｀❤️) رقم الكرت الذي ادخلته غير \nصحيح عزيزي المشترك الجميل ");
+          }
+          else if (error == "invalid Calling-Station-Id") {
+            document.write("هذا الحساب مقترن بجهاز آخر، لمزيد من المعلومات يرجى الاتصال بخدمة العملاء");
+          }
+          else document.write("$(error)<br />")
+        </script>
+        </p><span> 🕌 دخول</span>
+      </div>
+    </div>
+    <!-- $(else)
+      $(endif) -->
+  </div>
+  
+
+
+  <script>
+    // عرض الإشعار عند تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', function() {
+      // انتظر ثانية واحدة ثم عرض الإشعار
+      setTimeout(function() {
+        showProphetNotification();
+      }, 1000);
+      
+      // إضافة نجوم إضافية عند التمرير
+      window.addEventListener('scroll', addMoreStars);
+      
+      // إضافة النجوم في الخلفية عند التحميل
+      addBackgroundStars();
+    });
+    
+    function addBackgroundStars() {
+      const starsContainer = document.querySelector('.ramadan-stars');
+      if (starsContainer) {
+        // إزالة النجوم القديمة
+        starsContainer.innerHTML = '';
+        
+        // إضافة 100 نجمة
+        for (let i = 0; i < 100; i++) {
+          const star = document.createElement('div');
+          const size = Math.random() * 4 + 1;
+          star.className = 'star';
+          star.style.width = size + 'px';
+          star.style.height = size + 'px';
+          star.style.left = Math.random() * 100 + 'vw';
+          star.style.top = Math.random() * 100 + 'vh';
+          star.style.opacity = Math.random() * 0.8 + 0.2;
+          star.style.animationDelay = Math.random() * 5 + 's';
+          star.style.animationDuration = Math.random() * 3 + 2 + 's';
+          starsContainer.appendChild(star);
+        }
+      }
+    }
+    
+    function addMoreStars() {
+      const starsContainer = document.querySelector('.ramadan-stars');
+      if (starsContainer && starsContainer.children.length < 150) {
+        const star = document.createElement('div');
+        const size = Math.random() * 4 + 1;
+        star.className = 'star';
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.top = (window.scrollY + Math.random() * 300) + 'px';
+        star.style.opacity = Math.random() * 0.8 + 0.2;
+        star.style.animationDelay = Math.random() * 5 + 's';
+        star.style.animationDuration = Math.random() * 3 + 2 + 's';
+        starsContainer.appendChild(star);
+      }
+    }
+    
+    function showProphetNotification() {
+      const notification = document.getElementById('prophet-notification');
+      if (notification) {
+        notification.style.display = 'flex';
+      }
+    }
+    
+    function closeProphetNotification() {
+      const notification = document.getElementById('prophet-notification');
+      if (notification) {
+        notification.style.opacity = '0';
+        setTimeout(function() {
+          notification.style.display = 'none';
+        }, 300);
+      }
+    }
+    
+    // إغلاق الإشعار بالنقر خارج المحتوى
+    const notificationElement = document.getElementById('prophet-notification');
+    if (notificationElement) {
+      notificationElement.addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeProphetNotification();
+        }
+      });
+    }
+
+    // نافذة إشعار صلي على النبي المصغرة
+    document.write(`
+      <div id="prophet-notification" class="prophet-notification" style="display: none;">
+        <div class="notification-content">
+          <h3>صلي على النبي ﷺ</h3>
+          <p>اللهم صل على سيدنا محمد وعلى آله وصحبه وسلم</p>
+          <button onclick="closeProphetNotification()">
+            تم
+          </button>
+        </div>
+      </div>
+    `);
+  </script>
+
+  <script src="js/app.js"></script>
+  <script src="js/showError.js"></script>
+  <script src="js/exitCookie.js"></script>
+  <script src="md5.js"></script>
+  <script>
+    function doLogin() {
+      var username = document.login.username.value;
+      var password = document.login.password ? document.login.password.value : username;
+      
+      if (typeof chapId !== 'undefined' && chapId && typeof hexMD5 === 'function') {
+        document.sendin.username.value = username;
+        document.sendin.password.value = hexMD5(chapId + password + chapChallenge);
+        document.sendin.submit();
+      } else {
+   
+        document.login.submit();
+      }
+      return false;
+    }
+
+    function checkCookie() {
+      var username = getCookie("uname");
+      var password = getCookie("paswd");
+      if (username && password) {
+        window.location.href = 'login?username=' + username + '&password=' + password;
+      }
+    }
+
+    function getCookie(name) {
+      var nameEQ = name + "=";
+      var ca = document.cookie.split(';');
+      for(var i=0;i < ca.length;i++) {
+        var c = ca[i];
+        while (c.charAt(0)==' ') c = c.substring(1,c.length);
+        if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+      }
+      return null;
+    }
+  </script>
+</body>
+
+</html>

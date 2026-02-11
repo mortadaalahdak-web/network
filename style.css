@@ -1,0 +1,939 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+.dark-mode{
+  --logo-color: #0382c2;
+  --main-color: none;
+  --label-color: #05e0e8;
+  --typing_after-color: #f3f3f3;
+  --loginbtn-color: #3e4459;
+  --tabs-color: rgb(249, 5, 25);
+  --crwon-color: goldenrod;
+  --page-color: #e4e4e4;
+  --crimson-color: crimson;
+  --coral-color: coral;
+  --switch-color: #f3edec;
+  --border-color: #06dcef;
+  --primary-color: #555;
+  --froz-color:var(--body-color);
+  background: conic-gradient(from 135deg, #221b5b, #103e7c, #5a1c57);
+}
+body {
+  background: var(--body-color);
+}
+:root dark-mode {
+  --body-color: #161623;
+  --main-color: #161623;
+  --label-color: #edf2fc;
+  --typing_after-color: #f3f3f3;
+  --loginbtn-color: rgb(20, 157, 220);
+  --logo-color: #ecf0f3;
+  --tabs-color: #ceaa09;
+  --logohome-color: #ecf0f3;
+  --firozi-color: #1da88a;
+  --crwon-color: goldenrod;
+  --switch-color: rgb(34, 181, 226);
+  --primary-color: #edf2fc;
+  --border-color: rgb(95, 67, 255); 
+}
+.container {
+  height: 100vh;
+  padding: 20px;
+}
+.container_dark {
+  height: 100%;
+  padding: 20px;
+}
+.procontainer {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin-bottom: 1rem;
+  margin-top: 0.6rem;
+  z-index: 1;
+}
+.prologo {
+  position: relative;
+  top: -20px;
+  right: 0px;
+}
+.prologo .procrown {
+  color: rgb(32, 181, 218);
+  position: absolute;
+  top: -25%;
+  left: 35%;
+}
+.prowimax {
+  color: #f3f3f3;
+}
+.prowimax span {
+  color: rgb(20, 177, 220);
+}
+.speed1{
+  height: 30px;
+  padding: 3px 15px 3px 30px;
+  margin-bottom: 10px;
+  border-radius: 20px;
+  text-align: center;
+  border-color: #05e0e8 ;
+}
+#Mode {
+  height: 26px;
+  width: 70px;
+  margin: 10px 20px;
+  background: var(--switch-color);
+  border-radius: 15px;
+  border: none;
+  overflow: hidden;
+  outline: hidden;
+  display: flex;
+  align-items: center;
+  position: relative;
+  top: -20px;
+  left: -20px;
+}
+#switch {
+  height: 24px;
+  width: 24px;
+  margin: 2px 2px;
+  background: var(--label-color);
+  border-radius: 50%;
+  transition: transform 0.5s;
+}
+.switch-active {
+  transform: translateX(42px);
+}
+#inner-text {
+  font-size: 14px;
+  font-weight: 600;
+  right: 8px;
+  color: var(--primary-color);
+  transition: transform 0.5s;
+  position: absolute;
+}
+.Inner-text-active {
+  transform: translateX(-22px);
+}
+.typing_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  z-index: 1;
+}
+.typing_container h2 {
+  position: relative;
+  font-size: 2.2rem;
+  color: var(--main-color);
+  text-transform: uppercase;
+  z-index: 1;
+}
+.typing_container h2::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  color: var(--typing_after-color);
+  border-right: 2px solid rgb(20, 173, 220);
+  overflow: hidden;
+  animation: animate 4s linear infinite;
+}
+@keyframes animate {
+  0%, 10%, 100% {
+    width: 0;
+  }
+  70%, 90% {
+    width: 100%;
+  }
+}
+.container_login {
+  width: 100%;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+/* تعديل الحاوية الرئيسية للبطاقة */
+.container_login .card_login {
+  position: relative;
+  width: 92%;
+  max-width: 440px;
+  border-radius: 20px;
+  overflow: hidden; /* التأكد من وجود هذا */
+  text-align: center;
+  padding: 0 !important; /* إزالة جميع الهوامش الداخلية */
+  display: flex;
+  justify-content: center;
+  color: #fff;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 3px solid #c9a227 !important;
+  border-bottom: 3px solid #0a5c36 !important;
+  box-shadow: 0 20px 50px rgba(10, 92, 54, 0.3) !important;
+  z-index: 1;
+}
+
+.card_login h2 {
+  font-size: 40px;
+  font-weight: 600;
+  margin-top: 20px;
+  margin-bottom: 2rem;
+}
+.fields {
+  border-radius: 16px;
+  overflow: hidden;
+  border: none;
+  outline: none;
+  background: none;
+}
+.username {
+  display: flex;
+  position: relative;
+  box-shadow: inset 8px 4px 7px #53011cc5, inset -8px -8px 8px #044c95d4;
+  border: none !important;
+  outline: none !important;
+  overflow: hidden;
+  border-radius: 16px;
+  background: none;
+}
+.user_dark {
+  box-shadow: none;
+  box-shadow: inset 8px 4px 7px #1580ead4, inset -8px -8px 8px #f30755c5;
+}
+.username .svg-icon {
+  position: absolute;
+  height: 28px;
+  left: 10px;
+  top: 17px;
+  fill: rgb(23, 178, 245);
+}
+.username input.user {
+  border: none !important;
+  outline: none !important;
+  overflow: hidden;
+  display: inline-block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: none;
+  color: rgb(255, 0, 0);
+  padding: 10px 30px;
+  border-radius: 16px;
+  width: 100%;
+  text-align: center;
+  white-space: normal;
+  height: 60px;
+}
+input[type="tel"]::-webkit-inner-spin-button,
+input[type="tel"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input.user::placeholder {
+  color: #0093e8da;
+  opacity: 1;
+}
+.user_dark input.user::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+.remember {
+  margin-top: 0.6rem;
+}
+.btn {
+  border: none !important;
+  outline: none !important;
+  display: inline-block;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  padding: 15px 30px;
+  border-radius: 16px;
+  margin-top: 1rem;
+  cursor: pointer;
+  width: 80%;
+  background: var(--loginbtn-color);
+  box-shadow: inset 5px 4px 4px #c0c1c265, inset -8px -8px 8px #ebeaeb42;
+}
+.btn:hover{
+  background-color:rgb(20, 157, 220);
+}
+.tabs {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.tabs div {
+  margin-bottom: 1rem;
+  overflow: hidden;
+  width: 40px;
+}
+.tabs div span {
+  color: var(--tabs-color);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+.tabs div h6 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.popup-box {
+  background: rgb(255, 255, 255);
+  padding: 30px 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  font-family: sans-serif;
+}
+.popup-box button {
+  margin-top: 15px;
+  padding: 10px 25px;
+  background-color: #12c0ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  z-index: 1000; /* زيادة قيمة z-index */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.errors {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  width: 80vw;
+  max-width: 300px;
+  padding: 1.5rem 1rem;
+  border-radius: 15px;
+  border: 2px solid #c9a227;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  z-index: 1001;
+}
+
+.errors h3 {
+  color: #0a5c36;
+  font-size: 1.5rem;
+  font-weight: 700;
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  background: linear-gradient(to right, #c9a227, #0a5c36);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 8px;
+  text-align: center;
+}
+
+.errors p {
+  color: #0a5c36;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.errors span {
+  color: white;
+  padding: 10px 25px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  background: linear-gradient(to right, #0a5c36, #c9a227);
+  box-shadow: 0 4px 12px rgba(10, 92, 54, 0.4);
+  border: none;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+  display: inline-block;
+}
+
+.errors span:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(201, 162, 39, 0.6);
+}
+
+.footer {
+  display: flex;
+  font-size: 17px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 1rem;
+  z-index: 1;
+}
+.footer p {
+  color: #ffffff;
+}
+.footer span {
+  color: gold;
+  font-size: 1.3rem;
+}
+.footer p strong {
+  font-size: .9rem;
+}
+.container_cards {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 1200px;
+  flex-wrap: wrap;
+  z-index: 1;
+}
+.container_cards .card {
+  position: relative;
+  width: 80%;
+  height: 100%;
+  margin: 30px;
+  padding: 1rem 0rem;
+  box-shadow: 20px 20px 50px rgba(0, 0, 0, 0.5);
+  border-radius: 15px;
+  background: rgba(8, 167, 211, 0.1);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(5px);
+}
+.container_cards .card .content {
+  padding: 10px;
+  text-align: center;
+  width: 100%;
+  transition: 0.5s;
+}
+.show {
+  display: block;
+}
+.point {
+  display: none;
+}
+.point .container_cards .card {
+  height: 100%;
+  margin: 30px;
+  width: 80%;
+  padding: 1rem 0px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.point .content h3 strong {
+  font-size: 1.5rem;
+  color: #e5e7eb;
+}
+.point .content h3 {
+  margin-top: 1rem;
+}
+.content table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 1rem;
+}
+.content table td {
+  border-bottom: 2px solid #dfdfdf;
+  padding: 0.3rem;
+}
+.content table td h4 {
+  font-size: 1.2rem;
+  color: #dfdfdf;
+  font-weight: 700;
+}
+.section_contact {
+  display: none;
+}
+.section_contact {
+  min-height: 100vh;
+  background: #161623;
+}
+.contact .card .content {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+.contact .card .content h3 {
+  font-size: 1.4rem;
+}
+.contact .card .content h4 {
+  color: #f3f3f3;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+@media screen and (min-width: 360px) and (min-height: 640px) {
+  .container_dark {
+    height: 100%;
+  }
+  .container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#01aeff29, #04bef21a);
+    clip-path: circle(14% at right 75%);
+  }
+  .container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#ff02023d, #fa01012f);
+    clip-path: circle(12% at 0% 21%);
+  }
+}
+.tab_three {
+  transition: all 0.3s ease;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  background-color: transparent;
+}
+.tab_three:hover {
+  box-shadow: 0 0 15px rgba(0, 174, 255, 0.7);
+  transform: scale(1.02);
+}
+/* ========== تنسيقات رمضان الرئيسية ========== */
+
+/* أنوار رمضان في الخلفية */
+.ramadan-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.light {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.3;
+  filter: blur(10px);
+  animation: floatLight 8s infinite ease-in-out;
+}
+
+@keyframes floatLight {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1);
+    opacity: 0.4;
+  }
+}
+
+/* النجوم المتحركة */
+.ramadan-stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background-color: #FFD700;
+  border-radius: 50%;
+  animation: twinkleStar 3s infinite alternate;
+}
+
+@keyframes twinkleStar {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+/* ========== صورة الأقمار الشفافة ========== */
+.ramadan-moons {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 100;
+  width: 250px;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: auto;
+   opacity: 1;
+  transform: scale(1.05);
+  filter: 
+    drop-shadow(0 0 15px rgba(201, 162, 39, 0.8))
+    brightness(1.0)
+    contrast(1.0);
+}
+
+.ramadan-moons img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.9;
+  filter: 
+    drop-shadow(0 0 10px rgba(201, 162, 39, 0.5))
+    brightness(1.1)
+    contrast(1.1);
+  transition: all 0.3s ease;
+  
+}
+
+.ramadan-moons img:hover {
+  opacity: 1;
+  transform: scale(1.05);
+  filter: 
+    drop-shadow(0 0 15px rgba(201, 162, 39, 0.8))
+    brightness(1.2)
+    contrast(1.2);
+}
+
+@keyframes floatMoons {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-10px) rotate(5deg) scale(1.02);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  75% {
+    transform: translateY(-5px) rotate(-5deg) scale(0.98);
+  }
+}
+
+/* تأثير لمعة للأقمار */
+@keyframes moonGlow {
+  0%, 100% {
+    filter: 
+      drop-shadow(0 0 10px rgba(201, 162, 39, 0.5))
+      brightness(1.1)
+      contrast(1.1);
+  }
+  50% {
+    filter: 
+      drop-shadow(0 0 20px rgba(201, 162, 39, 0.8))
+      brightness(1.2)
+      contrast(1.2);
+  }
+}
+
+.ramadan-moons.glow img {
+  animation: moonGlow 3s infinite ease-in-out;
+}
+
+/* تعديلات للشاشات الصغيرة */
+@media screen and (max-width: 768px) {
+  .ramadan-moons {
+    top: 10px;
+    right: 10px;
+    width: 130px;
+    height: 130px;
+    
+  }
+  
+  .ramadan-moons img {
+    opacity: 0.5;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .ramadan-moons {
+    width: 130px;
+    height: 130px;
+  }
+}
+
+/* الخلفية الرمضانية */
+body {
+  background: linear-gradient(135deg, #0a2f1d 0%, #0a5c36 50%, #083423 100%) !important;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(201, 162, 39, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(30, 136, 229, 0.1) 0%, transparent 50%);
+  z-index: 0;
+}
+
+/* تعديلات الوضع الليلي الرمضاني */
+.dark-mode {
+  --logo-color: #c9a227;
+  --main-color: none;
+  --label-color: #fff8e1;
+  --typing_after-color: #c9a227;
+  --loginbtn-color: #0a5c36;
+  --tabs-color: #c9a227;
+  --crwon-color: #FFD700;
+  --page-color: #083423;
+  --crimson-color: #ff9800;
+  --coral-color: #c9a227;
+  --switch-color: #0a5c36;
+  --border-color: #c9a227;
+  --primary-color: #fff8e1;
+  --froz-color: var(--body-color);
+  background: linear-gradient(135deg, #051a0f 0%, #0a2f1d 100%) !important;
+}
+
+/* تنسيقات البطاقة الرمضانية */
+.ramadan-card {
+  background: rgba(255, 248, 225, 0.95) !important;
+  border-top: 3px solid #c9a227 !important;
+  border-bottom: 3px solid #0a5c36 !important;
+  box-shadow: 0 20px 50px rgba(10, 92, 54, 0.3) !important;
+}
+
+.ramadan-input {
+  box-shadow: inset 8px 4px 7px rgba(10, 92, 54, 0.3), inset -8px -8px 8px rgba(201, 162, 39, 0.3) !important;
+}
+
+.ramadan-user::placeholder {
+  color: #0a5c36 !important;
+}
+
+.ramadan-select {
+  background: rgba(255, 248, 225, 0.8) !important;
+  border: 2px solid #c9a227 !important;
+  color: #0a5c36 !important;
+  font-weight: bold;
+}
+
+.ramadan-btn {
+  background: linear-gradient(to right, #0a5c36, #c9a227) !important;
+  color: white !important;
+}
+
+.ramadan-btn:hover {
+  background: linear-gradient(to right, #c9a227, #0a5c36) !important;
+  box-shadow: 0 5px 20px rgba(201, 162, 39, 0.7) !important;
+}
+
+.ramadan-tab {
+  background: rgba(10, 92, 54, 0.1) !important;
+  border: 1px solid rgba(201, 162, 39, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.ramadan-tab:hover {
+  box-shadow: 0 0 20px rgba(201, 162, 39, 0.7) !important;
+  background: rgba(10, 92, 54, 0.2) !important;
+  transform: scale(1.05) !important;
+}
+
+.ramadan-error {
+  background: linear-gradient(to right, #fff8e1, #e8f5e9) !important;
+  border: 2px solid #c9a227 !important;
+}
+
+.ramadan-error h3 {
+  color: #0a5c36 !important;
+  background: linear-gradient(to right, #c9a227, #0a5c36) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.ramadan-error span {
+  background: linear-gradient(to right, #0a5c36, #c9a227) !important;
+  color: white !important;
+}
+
+/* النجوم في العنوان */
+.ramadan-typing {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 1;
+  margin-bottom: 2rem;
+}
+
+
+
+
+/* تعديلات النص المتحرك الرمضاني */
+.froz {
+  color: #c9a227 !important;
+  text-shadow: 0 0 10px rgba(201, 162, 39, 0.3) !important;
+  font-weight: bold !important;
+}
+
+/* تعديلات الـ switch الرمضاني */
+#Mode.ramadan-mode {
+  background: linear-gradient(to right, #0a5c36, #c9a227) !important;
+}
+
+#switch.ramadan-switch {
+  background: #fff8e1 !important;
+  box-shadow: 0 0 10px rgba(255, 248, 225, 0.5) !important;
+}
+
+#inner-text.ramadan-text {
+  color: #fff8e1 !important;
+  text-shadow: 0 0 5px rgba(255, 248, 225, 0.5) !important;
+}
+
+/* تنسيقات للشعار الرمضاني */
+.procrown {
+  color: #c9a227 !important;
+  text-shadow: 0 0 10px rgba(201, 162, 39, 0.5) !important;
+}
+
+.prowimax {
+  color: #fff8e1 !important;
+  text-shadow: 0 0 5px rgba(255, 248, 225, 0.3) !important;
+}
+
+.prowimax span {
+  color: #c9a227 !important;
+}
+
+/* تعديلات الصورة - تكبيرها لتكون متناسقة مع الحواف */
+.ad-banner {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 15px 15px 0 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+
+.ad-banner img {
+  width: 100% !important;
+  height: 220px !important;
+  max-width: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+  border: none !important;
+  border-radius: 15px 15px 0 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-bottom: 3px solid #c9a227 !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* تنسيقات للوضع الليلي الرمضاني */
+@media (prefers-color-scheme: dark) {
+  .ramadan-card {
+    background: rgba(8, 52, 35, 0.95) !important;
+  }
+  
+  .ramadan-user::placeholder {
+    color: #c9a227 !important;
+  }
+  
+  .ramadan-select {
+    background: rgba(8, 52, 35, 0.8) !important;
+    color: #c9a227 !important;
+  }
+}
+
+/* تعديلات للشاشات الصغيرة */
+@media screen and (max-width: 768px) {
+  .ramadan-typing h2 {
+    font-size: 1.8rem;
+  }
+  
+  .star-title {
+    font-size: 18px;
+  }
+  
+  .top-stars {
+    top: 10px;
+    right: 10px;
+    gap: 5px;
+  }
+  
+  .top-stars span {
+    font-size: 18px;
+  }
+  
+  .ramadan-counter {
+    bottom: 10px;
+    left: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  
+  .ad-banner img {
+    height: 180px !important;
+  }
+}
+
+/* توهج رمضاني للعناصر */
+@keyframes ramadanGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(201, 162, 39, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(201, 162, 39, 0.8);
+  }
+}
+
+.ramadan-glow {
+  animation: ramadanGlow 2s infinite;
+}
